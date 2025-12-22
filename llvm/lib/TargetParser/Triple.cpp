@@ -53,6 +53,7 @@ StringRef Triple::getArchTypeName(ArchType Kind) {
   case mipsel:         return "mipsel";
   case mos:            return "mos";
   case msp430:         return "msp430";
+  case z80:            return "z80";
   case nvptx64:        return "nvptx64";
   case nvptx:          return "nvptx";
   case ppc64:          return "powerpc64";
@@ -256,6 +257,8 @@ StringRef Triple::getArchTypePrefix(ArchType Kind) {
   case loongarch64: return "loongarch";
 
   case mos:         return "mos";
+
+  case z80:         return "z80";
 
   case dxil:        return "dx";
 
@@ -512,6 +515,7 @@ Triple::ArchType Triple::getArchTypeForLLVMName(StringRef Name) {
       .Case("loongarch32", loongarch32)
       .Case("loongarch64", loongarch64)
       .Case("mos", mos)
+      .Case("z80", z80)
       .Case("dxil", dxil)
       .Case("xtensa", xtensa)
       .Default(UnknownArch);
@@ -610,6 +614,7 @@ static Triple::ArchType parseArch(StringRef ArchName) {
           .Case("avr", Triple::avr)
           .Case("m68k", Triple::m68k)
           .Case("mos", Triple::mos)
+          .Case("z80", Triple::z80)
           .Case("msp430", Triple::msp430)
           .Cases({"mips", "mipseb", "mipsallegrex", "mipsisa32r6", "mipsr6"},
                  Triple::mips)
@@ -995,6 +1000,7 @@ static Triple::ObjectFormatType getDefaultFormat(const Triple &T) {
   case Triple::mips64el:
   case Triple::mips:
   case Triple::mos:
+  case Triple::z80:
   case Triple::msp430:
   case Triple::nvptx64:
   case Triple::nvptx:
@@ -1708,6 +1714,7 @@ unsigned Triple::getArchPointerBitWidth(llvm::Triple::ArchType Arch) {
 
   case llvm::Triple::avr:
   case llvm::Triple::mos:
+  case llvm::Triple::z80:
   case llvm::Triple::msp430:
     return 16;
 
@@ -1816,6 +1823,7 @@ Triple Triple::get32BitArchVariant() const {
   case Triple::bpfeb:
   case Triple::bpfel:
   case Triple::mos:
+  case Triple::z80:
   case Triple::msp430:
   case Triple::systemz:
   case Triple::ve:
@@ -1904,6 +1912,7 @@ Triple Triple::get64BitArchVariant() const {
   case Triple::lanai:
   case Triple::m68k:
   case Triple::mos:
+  case Triple::z80:
   case Triple::msp430:
   case Triple::r600:
   case Triple::shave:
@@ -1994,6 +2003,7 @@ Triple Triple::getBigEndianArchVariant() const {
   case Triple::loongarch32:
   case Triple::loongarch64:
   case Triple::mos:
+  case Triple::z80:
   case Triple::msp430:
   case Triple::nvptx64:
   case Triple::nvptx:
@@ -2110,6 +2120,7 @@ bool Triple::isLittleEndian() const {
   case Triple::mips64el:
   case Triple::mipsel:
   case Triple::mos:
+  case Triple::z80:
   case Triple::msp430:
   case Triple::nvptx64:
   case Triple::nvptx:

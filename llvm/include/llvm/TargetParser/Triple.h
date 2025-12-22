@@ -70,6 +70,7 @@ public:
     mips64el,    // MIPS64EL: mips64el, mips64r6el, mipsn32el, mipsn32r6el
     mos,          // MOS: mos 65xx
     msp430,      // MSP430: msp430
+    z80,          // Z80: Zilog Z80 and variants
     ppc,         // PPC: powerpc
     ppcle,       // PPCLE: powerpc (little endian)
     ppc64,       // PPC64: powerpc64, ppu
@@ -1170,6 +1171,11 @@ public:
   /// Tests whether the target is MOS.
   bool isMOS() const {
     return getArch() == Triple::mos;
+  }
+
+  /// Tests whether the target is Z80.
+  bool isZ80() const {
+    return getArch() == Triple::z80;
   }
 
   /// Tests whether the target is eBPF.
